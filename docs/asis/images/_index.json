@@ -1,0 +1,92 @@
+{
+  "로그인": [
+    "01_login.png",
+    "02_login_forgot_password_slide.png",
+    "03_login_filled.png",
+    "22_login_password_change_slide_attempt.png",
+    "57_login_forgot_retry.png"
+  ],
+  "에이전트 목록/필터": [
+    "04_agent_list_home.png",
+    "05_AGT0001M_agent_list.png",
+    "06_AGT0001M_sort_dropdown.png",
+    "23_AGT0001M_tab_모두_공개.png",
+    "24_AGT0001M_tab_그룹_공개.png",
+    "25_AGT0001M_tab_내가_제작.png",
+    "26_AGT0001M_tab_초안.png",
+    "27_AGT0001M_tab_전체.png"
+  ],
+  "에이전트 생성/설정 슬라이드": [
+    "09_AGT0001P_agent_create_slide.png",
+    "10_AGT0001P_icon_select.png",
+    "11_agent_open_테스트_에이전트.png",
+    "12_agent_open_올라운더_AI.png",
+    "13_agent_open_이메일_자동발송.png",
+    "28_AGT0002P_agent_info_or_settings_slide.png",
+    "29_AGT0002P_section_도구_선택.png",
+    "30_AGT0002P_section_공유_및_권한.png",
+    "31_AGT0002P_section_스케줄_설정.png",
+    "32_AGT0002P_section_자동_실행_설정.png",
+    "33_AGT0002P_section_에이전트_테스트.png",
+    "34_AGT0002P_section_에이전트_배포.png",
+    "35_AGT0002P_section_접근_권한.png",
+    "36_AGT0002P_section_권한_미리보기.png",
+    "37_AGT0002P_section_MCP.png",
+    "38_AGT0002P_section_RAG.png",
+    "39_AGT0002P_modal_입력정보_적용.png"
+  ],
+  "채팅/알림": [
+    "07_notification_panel_sidebar.png",
+    "08_NTF0001M_notifications.png",
+    "14_CHT0001M_chat.png",
+    "15_chat_history_한마디로_시작된_대화.png",
+    "16_sidebar_collapsed.png",
+    "40_chat_new_chat.png",
+    "42_notification_dropdown.png"
+  ],
+  "관리자 대시보드": [
+    "17_admin_dashboard_or_landing.png",
+    "18_MNG0001M_dashboard.png",
+    "43_MNG0001M_dashboard_clean.png",
+    "51_direct_dashboard.png"
+  ],
+  "MCP/API 관리": [
+    "19_MNG0002M_mcp_api_management.png",
+    "44_MNG0002M_mcp_api.png",
+    "45_MNG0002_row_edit_popup.png",
+    "49_direct_mcpApiManagement.png",
+    "58_MNG0002_API_tab.png",
+    "59_MNG0002_row_context_menu.png",
+    "60_MNG0002_menu_수정.png",
+    "61_MNG0002_menu_비활성화.png",
+    "62_MNG0002_menu_활성화.png"
+  ],
+  "멤버/그룹/에이전트 관리": [
+    "20_MNG0003M_agent_management.png",
+    "46_MNG0003M_member_group_agent.png",
+    "47_MNG0003_view_그룹.png",
+    "48_MNG0003_popup_추가_0.png",
+    "52_MNG0003_action_추가.png",
+    "53_MNG0003_action_멤버_관리.png",
+    "54_MNG0003_action_그룹_관리.png",
+    "55_MNG0003_action_에이전트_관리.png",
+    "56_MNG0003_action_공통코드_관리.png",
+    "63_MNG0003_멤버_관리.png",
+    "64_MNG0003_멤버_관리_추가팝업.png",
+    "65_MNG0003_멤버_관리_행메뉴.png",
+    "66_MNG0003_멤버_관리_수정.png",
+    "67_MNG0003_그룹_관리.png",
+    "68_MNG0003_그룹_관리_추가팝업.png",
+    "69_MNG0003_그룹_관리_행메뉴.png",
+    "70_MNG0003_그룹_관리_수정.png",
+    "71_MNG0003_에이전트_관리.png",
+    "72_MNG0003_공통코드_관리.png",
+    "73_admin_profile_menu.png"
+  ],
+  "기타": [
+    "21_header_auto_menu.png",
+    "41_user_profile_menu_attempt.png",
+    "50_direct_agentManagement.png",
+    "74_user_avatar_menu.png"
+  ]
+}
