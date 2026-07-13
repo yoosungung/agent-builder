@@ -2,22 +2,22 @@
 export function BrandMark({ className = "", light = false }: { className?: string; light?: boolean }) {
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <svg width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden>
+      <svg width="28" height="28" viewBox="60 0 58 58" fill="none" aria-hidden xmlns="http://www.w3.org/2000/svg">
         <path
-          d="M24 4C14 4 8 12 8 22c0 8 4 14 10 17 2 1 4 3 6 5 2-2 4-4 6-5 6-3 10-9 10-17C40 12 34 4 24 4Z"
-          fill="#4A6CF7"
-          opacity="0.95"
+          d="M92.2165 18.2103L93.4484 16.1268L107.074 39.7237L113.705 35.8956L93.4484 0.814453L85.8749 13.9358"
+          fill="#4F6FF6"
         />
         <path
-          d="M18 20c0-4 3-7 6-7s6 3 6 7-3 7-6 7"
-          stroke="white"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          fill="none"
+          d="M85.8749 13.9355L80.2775 23.6256L76.4411 30.2648L73.5391 35.2918C73.4812 35.391 73.4233 35.4985 73.3654 35.5977L73.2993 35.7217C72.4394 37.2844 71.7284 39.0455 71.3315 40.9802L78.8223 42.6338C78.9959 41.7326 79.2605 40.8644 79.6243 40.0459C80.4594 38.1608 81.6004 36.1021 82.4933 34.5725L92.2082 18.2101"
+          fill="#4F6FF6"
+        />
+        <path
+          d="M86.4289 27.958L80.2857 23.6173L67.6936 14.7705L63.295 21.0542L76.4494 30.2647L82.5098 34.5724C84.8497 36.6642 88.1899 40.3517 87.9584 44.403C87.8096 46.9661 85.8666 49.0579 83.3036 49.0579C80.7405 49.0579 78.6487 46.9661 78.6487 44.403C78.6487 43.8077 78.7231 43.2207 78.8306 42.6419L71.3398 40.9883C71.1165 42.0714 70.9925 43.2124 70.9925 44.403C70.9925 51.1993 76.5155 56.7223 83.3118 56.7223C90.1081 56.7223 95.6311 51.1993 95.6311 44.403C95.6311 35.8208 89.2648 30.0746 86.4371 27.9662L86.4289 27.958Z"
+          fill="#4F6FF6"
         />
       </svg>
       <span className={`text-lg font-semibold tracking-tight ${light ? "text-white" : "text-slate-900"}`}>
-        Didim<span className={light ? "text-blue-300" : "text-brand"}>AgentBuilder</span>
+        Didim<span className={light ? "text-blue-300" : "text-[#4A6CF7]"}>AgentBuilder</span>
       </span>
     </div>
   );

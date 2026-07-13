@@ -95,8 +95,10 @@ export function LoginPage() {
             </h2>
           </div>
           
-          <h1 className="mt-2 text-3xl font-extrabold leading-snug text-slate-900">
-            차세대 AI 에이전트 개발 플랫폼
+          <h1 className="mt-2 text-3xl font-extrabold leading-snug text-slate-900 break-keep">
+            차세대 AI 에이전트
+            <br />
+            개발 플랫폼
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-500">
             스케줄러 기반 자동화, 최신 MCP 프로토콜 지원, 그리고

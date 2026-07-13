@@ -98,12 +98,12 @@ export function AppShell() {
                   }`}
                 >
                   <span
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-white ${
+                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#353841] ${
                       idx % 3 === 0
-                        ? "bg-[#F59E0B]" // Amber for calendars
+                        ? "text-[#F59E0B]" // Amber for calendars
                         : idx % 3 === 1
-                          ? "bg-[#3B82F6]" // Blue for general messages
-                          : "bg-[#10B981]" // Emerald
+                          ? "text-[#3B82F6]" // Blue for general messages
+                          : "text-[#10B981]" // Emerald
                     }`}
                   >
                     {idx % 3 === 0 ? (
