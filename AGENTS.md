@@ -14,7 +14,7 @@ This file provides guidance to AI coding assistants (Claude Code, Codex, Gemini,
 | `ARCHITECTURE.md` | **계약사항(불변 규칙)** + 컴포넌트 *간* 인터페이스 형태(스키마·레이아웃·이벤트) | 루트 |
 | `README.md` | 저장소 방문자용 소개 + 로컬 quickstart | 루트 |
 | `ROADMAP.md` | 수행 계획(마일스톤·순서·미결정 항목) | 루트 |
-| `<comp>/DESIGN.md` | 컴포넌트 *내부* 설계 + `## Commands` (빌드/실행/테스트) | `frontend/` |
+| `<comp>/DESIGN.md` | 컴포넌트 *내부* 설계 + `## Commands` (빌드/실행/테스트) | `frontend/`, `deploy/` |
 
 규칙:
 
@@ -34,4 +34,5 @@ This file provides guidance to AI coding assistants (Claude Code, Codex, Gemini,
 
 ## 3. Status
 
-일반 사용자 Frontend (AS-IS C 범위) 구현됨: `frontend/` SPA (로그인·갤러리·생성/설정·채팅·알림 empty). 관리자 콘솔·알림 API·스케줄 cron 실행은 후속.
+일반 사용자 Frontend 구현됨 + k8s Deployment `agent-builder` (NS `runtime`) 적용.  
+Ingress: `/`→SPA, `/api`→backend. admin `/admin`은 agents-runtime backend 재배포 후 완성 — [ROADMAP.md](ROADMAP.md) D4–D5.

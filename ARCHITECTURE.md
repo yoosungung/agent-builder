@@ -19,9 +19,12 @@ agent-builder는 **일반 사용자용 Chat/Agent SPA**이며, 런타임 API는 
 
 | 컴포넌트 | 위치 | 역할 |
 |----------|------|------|
-| `frontend/` | 이 저장소 | 사용자 SPA (port 5174) |
-| `agents-runtime/backend` | sibling | Admin BFF (`:8000`) |
+| `frontend/` | 이 저장소 | 사용자 SPA (dev `:5174`, prod nginx `:8080`) |
+| `deploy/k8s/` | 이 저장소 | Deployment `agent-builder` (NS `runtime`) |
+| `agents-runtime/backend` | sibling | Admin BFF (`:8000`) + admin SPA (`/admin`) |
 | Envoy | wire-dev / cluster | `/v1/agents/invoke` SSE (`:8084` local) |
+
+**프로덕션 Ingress (동일 호스트):** `/` → agent-builder, `/api` → backend, `/admin` → backend, `/v1/agents/` → Envoy.
 
 ### 2.2 SPA 라우트
 

@@ -19,7 +19,8 @@ npm run dev   # http://localhost:5174
 
 문서:
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — 계약(쿠키·CSRF·SSE)
+- [ARCHITECTURE.md](ARCHITECTURE.md) — 계약(쿠키·CSRF·SSE) + Ingress 경계
 - [frontend/DESIGN.md](frontend/DESIGN.md) — SPA 내부 설계·명령
+- [deploy/DESIGN.md](deploy/DESIGN.md) — k8s 배포 (NS `runtime`)
 - [ROADMAP.md](ROADMAP.md) — 마일스톤
 - [docs/asis/](docs/asis/) — AS-IS 화면 캡처

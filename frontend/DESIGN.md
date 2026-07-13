@@ -53,6 +53,13 @@ npm run dev          # http://localhost:5174  (proxies /api→:8000, /v1/agents�
 npm test
 npm run typecheck
 npm run build
+
+# 컨테이너 (클러스터 amd64)
+docker build --platform linux/amd64 --provenance=false -t agent-builder:local .
+docker run --rm -p 8080:8080 agent-builder:local
 ```
 
-로컬 BFF/Envoy는 `agents-runtime`의 uvicorn + `wire-dev`를 사용한다. `CORS_ORIGINS`에 `http://localhost:5174`를 포함한다.
+VS Code / Cursor: Run and Debug → **Frontend: Chrome + Vite** (F5) — Vite 기동 후 Chrome 디버그. 이미 `npm run dev` 중이면 **Frontend: Chrome**. 테스트 파일 열린 상태에서 **Frontend: Vitest current file**.
+
+로컬 BFF/Envoy는 `agents-runtime`의 uvicorn + `wire-dev`를 사용한다. `CORS_ORIGINS`에 `http://localhost:5174`를 포함한다.  
+클러스터 배포는 [deploy/DESIGN.md](../deploy/DESIGN.md).
