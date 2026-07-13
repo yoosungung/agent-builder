@@ -1,18 +1,24 @@
 @import "tailwindcss";
 
-:root {
-  --brand: #2563eb;
-  --brand-hover: #1d4ed8;
-  --surface: #f8fafc;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --sidebar: #0f172a;
+@theme {
+  --color-brand: #4a6cf7;
+  --color-brand-hover: #3b5de8;
+  --color-brand-soft: #e8edff;
+  --color-sidebar: #2b2d35;
+  --color-sidebar-hover: #353841;
+  --color-surface: #f8f9fb;
+  --font-sans: "Pretendard", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--surface);
+  font-family: var(--font-sans);
+  color: #111827;
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
 }

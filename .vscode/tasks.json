@@ -2,6 +2,23 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "telepresence-intercept-agent-builder",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/telepresence-spa-dev.sh intercept",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "showReuseMessage": false
+      }
+    },
+    {
+      "label": "telepresence-leave-agent-builder",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/telepresence-spa-dev.sh leave",
+      "problemMatcher": []
+    },
+    {
       "label": "frontend: vite",
       "type": "npm",
       "script": "dev",
@@ -22,6 +39,15 @@
           "endsPattern": "Local:\\s+http://localhost:5174"
         }
       }
+    },
+    {
+      "label": "telepresence-spa-frontend",
+      "dependsOn": [
+        "telepresence-intercept-agent-builder",
+        "frontend: vite"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
     }
   ]
 }

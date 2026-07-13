@@ -2,29 +2,23 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Frontend: Chrome",
+      "name": "Debug: frontend",
       "type": "chrome",
       "request": "launch",
-      "url": "http://localhost:5174",
+      "url": "http://agents.k8s-test",
       "webRoot": "${workspaceFolder}/frontend",
       "sourceMaps": true,
-      "sourceMapPathOverrides": {
-        "webpack:///./src/*": "${webRoot}/src/*",
-        "webpack:///src/*": "${webRoot}/src/*"
-      }
+      "preLaunchTask": "telepresence-spa-frontend",
+      "postDebugTask": "telepresence-leave-agent-builder"
     },
     {
-      "name": "Frontend: Chrome + Vite",
+      "name": "Frontend: Chrome (localhost)",
       "type": "chrome",
       "request": "launch",
       "url": "http://localhost:5174",
       "webRoot": "${workspaceFolder}/frontend",
       "sourceMaps": true,
-      "preLaunchTask": "frontend: vite",
-      "sourceMapPathOverrides": {
-        "webpack:///./src/*": "${webRoot}/src/*",
-        "webpack:///src/*": "${webRoot}/src/*"
-      }
+      "preLaunchTask": "frontend: vite"
     },
     {
       "name": "Frontend: Vitest current file",

@@ -16,13 +16,26 @@ vi.mock("react-router-dom", async () => {
 
 describe("LoginPage", () => {
   const originalFetch = globalThis.fetch;
+  const store = new Map<string, string>();
 
   beforeEach(() => {
     navigate.mockReset();
+    store.clear();
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        store.set(k, v);
+      },
+      removeItem: (k: string) => {
+        store.delete(k);
+      },
+      clear: () => store.clear(),
+    });
   });
 
   afterEach(() => {
     globalThis.fetch = originalFetch;
+    vi.unstubAllGlobals();
   });
 
   it("submits credentials and navigates to agents", async () => {
@@ -45,15 +58,15 @@ describe("LoginPage", () => {
       </MemoryRouter>,
     );
 
-    await user.type(screen.getByLabelText("사용자 이름"), "demo");
+    await user.type(screen.getByLabelText("이메일 주소"), "demo@example.com");
     await user.type(screen.getByLabelText("비밀번호"), "secret");
-    await user.click(screen.getByRole("button", { name: "시작하기" }));
+    await user.click(screen.getByRole("button", { name: /DidimAgentBuilder 시작하기/ }));
 
     expect(globalThis.fetch).toHaveBeenCalled();
     const [url, init] = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0];
     expect(url).toBe("/api/auth/login");
     expect(JSON.parse((init as RequestInit).body as string)).toEqual({
-      username: "demo",
+      username: "demo@example.com",
       password: "secret",
     });
     expect(navigate).toHaveBeenCalledWith("/agents", { replace: true });

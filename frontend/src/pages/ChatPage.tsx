@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { useAccessAgents } from "../lib/agents";
 import { invokeAgentStream } from "../lib/agentsInvoke";
 import {
@@ -10,11 +11,12 @@ import {
   touchChatThread,
   type ChatMessage,
 } from "../lib/chatThreads";
-import { useQueryClient } from "@tanstack/react-query";
+import { ChatComposer } from "../components/ChatComposer";
 
 export function ChatPage() {
   const { threadId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const qc = useQueryClient();
   const { data: agents } = useAccessAgents();
   const { data: threads } = useChatThreads();
@@ -29,11 +31,10 @@ export function ChatPage() {
   const [agentVersion, setAgentVersion] = useState<string | undefined>();
   const abortRef = useRef<AbortController | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const draftHandled = useRef(false);
 
   useEffect(() => {
-    if (!agentName && agents?.items?.[0]) {
-      setAgentName(agents.items[0].name);
-    }
+    if (!agentName && agents?.items?.[0]) setAgentName(agents.items[0].name);
   }, [agents, agentName]);
 
   useEffect(() => {
@@ -66,7 +67,18 @@ export function ChatPage() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [localMessages, streaming]);
 
-  async function ensureThread(): Promise<{ id: string; session_id: string; agent_version: string }> {
+  useEffect(() => {
+    const draft = (location.state as { draft?: string } | null)?.draft;
+    if (!draft || draftHandled.current) return;
+    draftHandled.current = true;
+    setInput(draft);
+  }, [location.state]);
+
+  async function ensureThread(): Promise<{
+    id: string;
+    session_id: string;
+    agent_version: string;
+  }> {
     if (threadId) {
       const detail = await getChatThread(threadId);
       return {
@@ -90,7 +102,11 @@ export function ChatPage() {
     if (!text || streaming) return;
     setError(null);
     setInput("");
-    setLocalMessages((prev) => [...prev, { role: "user", content: text }, { role: "assistant", content: "" }]);
+    setLocalMessages((prev) => [
+      ...prev,
+      { role: "user", content: text },
+      { role: "assistant", content: "" },
+    ]);
     setStreaming(true);
 
     try {
@@ -124,8 +140,7 @@ export function ChatPage() {
       );
 
       if (thread.id && text) {
-        const title = text.slice(0, 40);
-        await touchChatThread(thread.id, title).catch(() => undefined);
+        await touchChatThread(thread.id, text.slice(0, 40)).catch(() => undefined);
         void qc.invalidateQueries({ queryKey: ["chat", "threads"] });
       }
     } catch (err: unknown) {
@@ -135,14 +150,13 @@ export function ChatPage() {
   }
 
   return (
-    <div className="flex h-screen flex-col">
-      <header className="flex items-center gap-3 border-b border-slate-200 bg-white px-6 py-3">
-        <h1 className="text-lg font-semibold">채팅</h1>
+    <div className="flex h-[calc(100vh-3.5rem)] flex-col">
+      <div className="flex items-center gap-3 px-6 py-2">
         {!threadId && (
           <select
             value={agentName}
             onChange={(e) => setAgentName(e.target.value)}
-            className="rounded-md border border-slate-300 px-2 py-1 text-sm"
+            className="rounded-md border border-slate-200 bg-white px-2 py-1 text-sm"
           >
             {(agents?.items ?? []).map((a) => (
               <option key={a.name} value={a.name}>
@@ -160,11 +174,11 @@ export function ChatPage() {
         <button
           type="button"
           onClick={() => navigate("/chat")}
-          className="ml-auto rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+          className="ml-auto rounded-md border border-brand bg-white px-3 py-1.5 text-sm font-medium text-brand hover:bg-brand-soft"
         >
-          + 새 채팅
+          + 새 채팅하기
         </button>
-      </header>
+      </div>
 
       <div className="flex-1 space-y-4 overflow-y-auto px-6 py-4">
         {localMessages.map((m, i) => (
@@ -172,19 +186,20 @@ export function ChatPage() {
             key={`${m.role}-${i}`}
             className={
               m.role === "user"
-                ? "ml-auto max-w-2xl rounded-2xl bg-blue-600 px-4 py-3 text-white"
+                ? "ml-auto max-w-2xl rounded-2xl bg-brand px-4 py-3 text-white"
                 : "mr-auto max-w-2xl rounded-2xl bg-white px-4 py-3 text-slate-800 shadow-sm ring-1 ring-slate-200"
             }
           >
-            <div className="whitespace-pre-wrap text-sm">{m.content || (streaming && i === localMessages.length - 1 ? "…" : "")}</div>
+            <div className="whitespace-pre-wrap text-sm">
+              {m.content ||
+                (streaming && i === localMessages.length - 1 ? "..." : "")}
+            </div>
           </div>
         ))}
         {!localMessages.length && (
-          <div className="mx-auto mt-24 max-w-md text-center text-slate-500">
-            <p className="text-lg font-medium text-slate-700">대화를 시작해보세요</p>
-            <p className="mt-2 text-sm">에이전트를 고른 뒤 메시지를 보내면 바로 응답합니다.</p>
-            {(threads?.items?.length ?? 0) > 0 && (
-              <p className="mt-4 text-xs">왼쪽에서 이전 대화를 이어갈 수도 있습니다.</p>
+          <div className="mx-auto mt-28 max-w-md text-center text-slate-400">
+            {(threads?.items?.length ?? 0) === 0 && (
+              <p className="text-sm">왼쪽에서 이전 대화를 이어가거나 메시지를 보내보세요.</p>
             )}
           </div>
         )}
@@ -197,28 +212,18 @@ export function ChatPage() {
         </div>
       )}
 
-      <div className="border-t border-slate-200 bg-white px-6 py-4">
-        <div className="mx-auto flex max-w-3xl gap-2">
-          <input
+      <div className="px-6 pb-3 pt-1">
+        <div className="mx-auto max-w-3xl">
+          <ChatComposer
             value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="메시지를 입력하세요"
-            className="flex-1 rounded-full border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                void send();
-              }
-            }}
+            onChange={setInput}
+            onSend={() => void send()}
+            disabled={streaming}
           />
-          <button
-            type="button"
-            disabled={streaming || !input.trim()}
-            onClick={() => void send()}
-            className="rounded-full bg-blue-600 px-5 py-2.5 text-white disabled:opacity-50"
-          >
-            보내기
-          </button>
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-400">
+            생성형 AI는 사람에 대한 정보를 포함하여 부정확한 정보를 표시할 수 있으므로 응답을 다시
+            확인하세요.
+          </p>
         </div>
       </div>
     </div>

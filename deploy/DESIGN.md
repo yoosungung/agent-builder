@@ -43,6 +43,12 @@ SHA=$(git rev-parse HEAD)
 docker build --platform linux/amd64 -t "ghcr.io/yoosungung/agent-builder:${SHA}" frontend
 docker push "ghcr.io/yoosungung/agent-builder:${SHA}"
 IMAGE_TAG=$SHA ./deploy/k8s/apply-dev.sh
+
+# 클러스터 SPA를 로컬 Vite로 치환 (Telepresence)
+./scripts/telepresence-spa-dev.sh intercept   # 5174:8080
+# VS Code: Debug: frontend  (또는 수동으로 npm run dev + http://agents.k8s-test)
+./scripts/telepresence-spa-dev.sh leave
 ```
 
-Ingress `/` → `agent-builder` 패치는 **agents-runtime** `deploy/k8s/base/ingress.yaml`에서 적용한다.
+Ingress `/` → `agent-builder` 패치는 **agents-runtime** `deploy/k8s/base/ingress.yaml`에서 적용한다.  
+디버그 상세는 [frontend/DESIGN.md](../frontend/DESIGN.md) Commands.

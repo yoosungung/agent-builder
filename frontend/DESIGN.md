@@ -35,10 +35,12 @@ src/
 
 ## UX 원칙
 
-- 갤러리(`/agents`)와 채팅(`/chat`) 분리
-- 생성 시 “입력정보 적용” 수동 단계 없음 — 저장 시 반영
-- 설정은 기본/고급 탭으로 progressive disclosure
+- AS-IS(`docs/asis/images`) 문구·레이아웃·색(`#4A6CF7`, sidebar `#2B2D35`)·Pretendard를 우선 맞춤
+- 갤러리(`/agents`)와 채팅(`/chat`) 분리 + 홈에 히어로 채팅 입력 유지(AS-IS)
+- 생성 모달: 이름/목표/지시사항 + `입력정보 적용 >>` / 우측 테스트 패널
+- 설정은 기본 / 도구 선택 / 공유 및 권한 / 스케줄 설정 탭
 - 오류는 사용자 문구 + 재시도
+- UI primitives: `lucide-react` + shadcn 스타일 Button/Input/Textarea (`components/ui`)
 
 ## 스케줄
 
@@ -54,12 +56,23 @@ npm test
 npm run typecheck
 npm run build
 
+# Telepresence (클러스터 Ingress → 로컬 Vite) — agents-runtime과 동일 패턴
+./scripts/telepresence-spa-dev.sh intercept   # agent-builder → :5174, .env.telepresence-agent-builder
+./scripts/telepresence-spa-dev.sh leave
+
 # 컨테이너 (클러스터 amd64)
 docker build --platform linux/amd64 --provenance=false -t agent-builder:local .
 docker run --rm -p 8080:8080 agent-builder:local
 ```
 
-VS Code / Cursor: Run and Debug → **Frontend: Chrome + Vite** (F5) — Vite 기동 후 Chrome 디버그. 이미 `npm run dev` 중이면 **Frontend: Chrome**. 테스트 파일 열린 상태에서 **Frontend: Vitest current file**.
+VS Code / Cursor Run and Debug:
 
-로컬 BFF/Envoy는 `agents-runtime`의 uvicorn + `wire-dev`를 사용한다. `CORS_ORIGINS`에 `http://localhost:5174`를 포함한다.  
+| Launch | 동작 |
+|--------|------|
+| **Debug: frontend** | `telepresence connect` → intercept `agent-builder` → Vite → Chrome `http://agents.k8s-test` → 종료 시 leave |
+| **Frontend: Chrome (localhost)** | Vite만 + Chrome `:5174` (wire-dev / 로컬 BFF용) |
+| **Frontend: Vitest current file** | 열린 테스트 파일 실행 |
+
+전제: kubectl context가 dev 클러스터, NS `runtime`에 `agent-builder` Deployment, `/etc/hosts`에 `agents.k8s-test`.  
+로컬-only 시 BFF/Envoy는 `agents-runtime` uvicorn + `wire-dev` — `CORS_ORIGINS`에 `http://localhost:5174` 포함.  
 클러스터 배포는 [deploy/DESIGN.md](../deploy/DESIGN.md).

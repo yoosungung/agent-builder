@@ -5,22 +5,19 @@
 ## Quickstart
 
 ```bash
-# 1) agents-runtime BFF + Envoy (별도 터미널)
-cd ../agents-runtime
-uv run uvicorn backend.app:app --reload --port 8000
-# wire-dev Envoy PF → :8084 (채팅 invoke용)
-# CORS_ORIGINS 에 http://localhost:5174 포함
+# 로컬-only
+cd frontend && npm ci && npm run dev   # http://localhost:5174
+# BFF/Envoy: sibling agents-runtime (uvicorn :8000, wire-dev Envoy :8084)
 
-# 2) 이 SPA
-cd frontend
-npm ci
-npm run dev   # http://localhost:5174
+# 클러스터 연동 디버그 (Telepresence) — VS Code: Debug: frontend
+./scripts/telepresence-spa-dev.sh intercept   # Ingress / → 로컬 Vite :5174
+# 브라우저: http://agents.k8s-test
 ```
 
 문서:
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — 계약(쿠키·CSRF·SSE) + Ingress 경계
-- [frontend/DESIGN.md](frontend/DESIGN.md) — SPA 내부 설계·명령
+- [frontend/DESIGN.md](frontend/DESIGN.md) — SPA 내부 설계·명령·디버그
 - [deploy/DESIGN.md](deploy/DESIGN.md) — k8s 배포 (NS `runtime`)
 - [ROADMAP.md](ROADMAP.md) — 마일스톤
 - [docs/asis/](docs/asis/) — AS-IS 화면 캡처

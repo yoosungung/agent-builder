@@ -11,6 +11,9 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss()],
     server: {
       port: 5174,
+      strictPort: true,
+      // Telepresence intercept (Ingress Host: agents.k8s-test → local Vite)
+      allowedHosts: ["agents.k8s-test", ".k8s-test"],
       proxy: {
         "/api": {
           target: "http://localhost:8000",
